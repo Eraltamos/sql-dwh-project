@@ -1,1 +1,25 @@
+# --- Referencias locales y borradores del curso ---
 .other/
+
+# --- Artefactos de base de datos DuckDB ---
+*.duckdb
+*.duckdb.wal
+*.duckdb.tmp
+*.tmp
+
+# --- Entorno virtual y caché de Python / uv ---
+# Nota: NO ignorar pyproject.toml, uv.lock ni .python-version
+.venv/
+__pycache__/
+*.py[cod]
+*$py.class
+
+# --- Variables de entorno y secretos (preparación Fase 2) ---
+.env
+.env.*
+
+# --- Sistema Operativo (Windows) y Editores ---
+Thumbs.db
+Desktop.ini
+.vscode/
+~$*
