@@ -1,0 +1,85 @@
+version: 2
+
+models:
+  - name: slv_crm_cust_info
+    description: "Maestro de clientes del CRM deduplicado y estandarizado."
+    columns:
+      - name: cst_id
+        data_tests:
+          - unique
+          - not_null
+      - name: cst_key
+        data_tests:
+          - unique
+          - not_null
+      - name: cst_marital_status
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Single", "Married", "n/a"]
+      - name: cst_gndr
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Female", "Male", "n/a"]
+
+  - name: slv_crm_prd_info
+    description: "Catálogo de productos con historial de precios y categorías normalizadas."
+    columns:
+      - name: prd_id
+        data_tests:
+          - unique
+          - not_null
+      - name: prd_key
+        data_tests:
+          - not_null
+      - name: prd_line
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Mountain", "Road", "Other Sales", "Touring", "n/a"]
+
+  - name: slv_crm_sales_details
+    description: "Detalle transaccional de ventas con fechas parseadas e importes consistentes."
+    columns:
+      - name: sls_ord_num
+        data_tests:
+          - not_null
+      - name: sls_prd_key
+        data_tests:
+          - not_null
+      - name: sls_cust_id
+        data_tests:
+          - not_null
+
+  - name: slv_erp_cust_az12
+    description: "Demografía complementaria de clientes ERP."
+    columns:
+      - name: cid
+        data_tests:
+          - unique
+          - not_null
+      - name: gen
+        data_tests:
+          - accepted_values:
+              arguments:
+                values: ["Female", "Male", "n/a"]
+
+  - name: slv_erp_loc_a101
+    description: "País normalizado por cliente ERP."
+    columns:
+      - name: cid
+        data_tests:
+          - unique
+          - not_null
+      - name: cntry
+        data_tests:
+          - not_null
+
+  - name: slv_erp_px_cat_g1v2
+    description: "Catálogo de categorías y mantenimiento ERP."
+    columns:
+      - name: id
+        data_tests:
+          - unique
+          - not_null

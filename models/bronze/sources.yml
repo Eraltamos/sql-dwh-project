@@ -1,0 +1,34 @@
+version: 2
+
+sources:
+  - name: source_crm
+    description: "Archivos CSV crudos exportados desde el sistema CRM."
+    tables:
+      - name: cust_info
+        description: "Maestro crudo de clientes del CRM."
+        meta:
+          external_location: "read_csv('datasets/source_crm/cust_info.csv', header=true, delim=',')"
+      - name: prd_info
+        description: "Catálogo crudo de productos y vigencia histórica del CRM."
+        meta:
+          external_location: "read_csv('datasets/source_crm/prd_info.csv', header=true, delim=',')"
+      - name: sales_details
+        description: "Detalle transaccional crudo de órdenes de venta del CRM."
+        meta:
+          external_location: "read_csv('datasets/source_crm/sales_details.csv', header=true, delim=',')"
+
+  - name: source_erp
+    description: "Archivos CSV crudos exportados desde el sistema ERP."
+    tables:
+      - name: loc_a101
+        description: "Ubicación geográfica por identificador de cliente en ERP."
+        meta:
+          external_location: "read_csv('datasets/source_erp/LOC_A101.csv', header=true, delim=',')"
+      - name: cust_az12
+        description: "Datos demográficos complementarios de clientes en ERP."
+        meta:
+          external_location: "read_csv('datasets/source_erp/CUST_AZ12.csv', header=true, delim=',')"
+      - name: px_cat_g1v2
+        description: "Jerarquía de categorías y mantenimiento de productos en ERP."
+        meta:
+          external_location: "read_csv('datasets/source_erp/PX_CAT_G1V2.csv', header=true, delim=',')"
