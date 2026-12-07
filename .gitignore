@@ -29,3 +29,5 @@ target/
 dbt_packages/
 logs/
 *.duckdb.wal
+# marimo session cache & snapshots
+__marimo__/
