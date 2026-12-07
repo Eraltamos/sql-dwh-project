@@ -23,3 +23,9 @@ Thumbs.db
 Desktop.ini
 .vscode/
 ~$*
+
+# dbt & DuckDB runtime artifacts
+target/
+dbt_packages/
+logs/
+*.duckdb.wal

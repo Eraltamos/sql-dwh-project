@@ -1,0 +1,7 @@
+dwh_1st_project:
+  target: dev
+  outputs:
+    dev:
+      type: duckdb
+      path: "data_warehouse.duckdb"
+      threads: 4
